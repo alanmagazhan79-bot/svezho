@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Свежо — правильное питание без занудства</title>
+<meta name="description" content="Калькулятор калорий, рецепты, правило тарелки и трекер воды. Правильное питание без строгих запретов.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥑</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Свежо — на главную">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M5 27C5 14 13 5 27 5c0 14-8 22-20 22Z" fill="#2e9e5b"/><path d="M5 27 19 13" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+      Свежо
+    </a>
+    <nav id="nav" class="nav" aria-label="Разделы сайта">
+      <a href="#calc">Калькулятор</a>
+      <a href="#recipes">Рецепты</a>
+      <a href="#plate">Тарелка</a>
+      <a href="#water">Вода</a>
+      <a href="#myths">Мифы</a>
+    </nav>
+    <button id="burger" class="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="wrap hero">
+    <div class="hero-text">
+      <h1>Питание, которое даёт силы, а не запреты</h1>
+      <p class="lead">Считайте норму калорий, выбирайте простые рецепты и собирайте тарелку по понятному правилу. Без диет на неделю и чувства вины.</p>
+      <div class="cta">
+        <a class="btn primary" href="#calc">Рассчитать свою норму</a>
+        <a class="btn ghost" href="#recipes">Смотреть рецепты</a>
+      </div>
+      <dl class="facts">
+        <div><dt>400 г</dt><dd>овощей и фруктов в день</dd></div>
+        <div><dt>1,5–2 л</dt><dd>воды в течение дня</dd></div>
+        <div><dt>3–4</dt><dd>приёма пищи без спешки</dd></div>
+      </dl>
+    </div>
+    <div class="hero-visual">
+      <div class="arch ph" data-e="🥗"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=80" alt="Тарелка со свежей полезной едой" fetchpriority="high"></div>
+      <div class="chip c1"><b>Белок</b> в каждом приёме пищи</div>
+      <div class="chip c2"><b>Цельные злаки</b> вместо рафинированных</div>
+    </div>
+  </section>
+
+  <section id="calc" class="wrap section">
+    <div class="head">
+      <h2>Сколько вам нужно есть</h2>
+      <p>Заполните данные. Расчёт идёт по формуле Миффлина — Сан-Жеора и обновляется сразу.</p>
+    </div>
+    <div class="calc">
+      <form id="calcForm" class="card form" autocomplete="off">
+        <fieldset class="seg">
+          <legend>Пол</legend>
+          <label><input type="radio" name="sex" value="f" checked><span>Женский</span></label>
+          <label><input type="radio" name="sex" value="m"><span>Мужской</span></label>
+        </fieldset>
+        <div class="row3">
+          <label class="field">Возраст<input name="age" type="number" inputmode="numeric" min="14" max="90" value="30"></label>
+          <label class="field">Рост, см<input name="height" type="number" inputmode="numeric" min="130" max="220" value="168"></label>
+          <label class="field">Вес, кг<input name="weight" type="number" inputmode="numeric" min="35" max="200" value="62"></label>
+        </div>
+        <label class="field">Активность
+          <select name="activity">
+            <option value="1.2">Сидячая работа, почти без спорта</option>
+            <option value="1.375" selected>Лёгкие тренировки 1–3 раза в неделю</option>
+            <option value="1.55">Тренировки 3–5 раз в неделю</option>
+            <option value="1.725">Интенсивный спорт каждый день</option>
+          </select>
+        </label>
+        <fieldset class="seg three">
+          <legend>Цель</legend>
+          <label><input type="radio" name="goal" value="lose"><span>Похудеть</span></label>
+          <label><input type="radio" name="goal" value="keep" checked><span>Держать вес</span></label>
+          <label><input type="radio" name="goal" value="gain"><span>Набрать</span></label>
+        </fieldset>
+      </form>
+
+      <div class="card result" aria-live="polite">
+        <p class="muted">Ваша норма в день</p>
+        <p class="kcal"><span id="kcal">—</span> <small>ккал</small></p>
+        <div class="macros">
+          <div class="macro"><div class="m-top"><span>Белки</span><b id="prot">—</b></div><div class="track"><i id="bProt" class="b-prot"></i></div></div>
+          <div class="macro"><div class="m-top"><span>Жиры</span><b id="fat">—</b></div><div class="track"><i id="bFat" class="b-fat"></i></div></div>
+          <div class="macro"><div class="m-top"><span>Углеводы</span><b id="carb">—</b></div><div class="track"><i id="bCarb" class="b-carb"></i></div></div>
+        </div>
+        <ul class="notes">
+          <li>Вода: около <b id="waterNorm">—</b> в день</li>
+          <li>Индекс массы тела: <b id="bmi">—</b></li>
+        </ul>
+        <p class="tiny">Это ориентир, а не медицинская рекомендация. При хронических заболеваниях проконсультируйтесь с врачом.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="recipes" class="wrap section">
+    <div class="head">
+      <h2>Что приготовить сегодня</h2>
+      <p>Простые блюда на каждый приём пищи. Нажмите на карточку, чтобы увидеть состав и шаги.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Фильтр рецептов"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="plate" class="wrap section">
+    <div class="plate card">
+      <div class="donut-wrap">
+        <svg viewBox="0 0 42 42" class="donut" role="img" aria-label="Правило тарелки: половина овощи, четверть злаки, четверть белок">
+          <circle class="seg-c s1" data-i="0" cx="21" cy="21" r="15.9155" fill="none" stroke-width="7" stroke-dasharray="50 50" stroke-dashoffset="25" tabindex="0"/>
+          <circle class="seg-c s2" data-i="1" cx="21" cy="21" r="15.9155" fill="none" stroke-width="7" stroke-dasharray="25 75" stroke-dashoffset="-25" tabindex="0"/>
+          <circle class="seg-c s3" data-i="2" cx="21" cy="21" r="15.9155" fill="none" stroke-width="7" stroke-dasharray="25 75" stroke-dashoffset="-50" tabindex="0"/>
+        </svg>
+        <div class="donut-mid"><b id="pPct">50%</b><span id="pName">Овощи и фрукты</span></div>
+      </div>
+      <div class="plate-info">
+        <h2>Правило тарелки</h2>
+        <p class="muted">Не нужно взвешивать еду. Просто разделите тарелку на три части. Нажимайте на сегменты.</p>
+        <div class="tabs" id="plateTabs" role="group" aria-label="Части тарелки"></div>
+        <p id="pText" class="ptext"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="water" class="wrap section">
+    <div class="water card">
+      <div>
+        <h2>Трекер воды</h2>
+        <p class="muted">Один стакан — 250 мл. Нажимайте на стаканы, когда выпили воду.</p>
+        <p class="w-count"><b id="wMl">0</b> из 2000 мл</p>
+        <button class="link" id="wReset" type="button">Начать день заново</button>
+      </div>
+      <div class="glasses" id="glasses"></div>
+    </div>
+  </section>
+
+  <section id="myths" class="wrap section">
+    <div class="head">
+      <h2>Мифы, в которые пора перестать верить</h2>
+    </div>
+    <div class="acc" id="acc">
+      <details><summary>После шести вечера есть нельзя</summary><p>Важнее общее количество калорий за день и качество еды. Если ужин лёгкий и вы проголодались в 21:00, ничего страшного не случится.</p></details>
+      <details><summary>Углеводы вредны</summary><p>Организму нужны углеводы, особенно сложные: крупы, бобовые, овощи. Вредны не они, а избыток сахара и сладких напитков.</p></details>
+      <details><summary>Жиры делают нас жирными</summary><p>Полезные жиры из рыбы, орехов и оливкового масла нужны для гормонов и усвоения витаминов. Ограничивать стоит жареное и переработанное.</p></details>
+      <details><summary>Детокс-соки очищают организм</summary><p>С выведением лишнего прекрасно справляются печень и почки. Достаточно воды, клетчатки и сна.</p></details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="logo">Свежо</span>
+    <p>Материалы носят справочный характер и не заменяют консультацию врача или диетолога. Фотографии: Unsplash.</p>
+  </div>
+</footer>
+
+<dialog id="modal" class="modal" aria-labelledby="mTitle">
+  <button class="close" id="mClose" aria-label="Закрыть">×</button>
+  <div class="m-img ph" data-e="🍽️"><img id="mImg" alt=""></div>
+  <div class="m-body">
+    <h3 id="mTitle"></h3>
+    <p class="m-meta" id="mMeta"></p>
+    <h4>Состав</h4>
+    <ul id="mIng"></ul>
+    <h4>Как приготовить</h4>
+    <ol id="mSteps"></ol>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
