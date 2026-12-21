@@ -5,7 +5,6 @@
   var U = "https://images.unsplash.com/photo-";
   var Q = "?auto=format&fit=crop&w=800&q=75";
 
-  /* ---------- если фото не загрузилось, остаётся цветная заглушка ---------- */
   function guard(img) {
     var hide = function () { img.classList.add("broken"); };
     img.addEventListener("error", hide);
@@ -13,7 +12,6 @@
   }
   $$("img").forEach(guard);
 
-  /* ---------- меню ---------- */
   var burger = $("#burger"), nav = $("#nav");
   function setMenu(open) {
     nav.classList.toggle("open", open);
@@ -23,7 +21,6 @@
   burger.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
   $$("a", nav).forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
 
-  /* ---------- калькулятор ---------- */
   var form = $("#calcForm");
   function val(name) { return parseFloat(form.elements[name].value) || 0; }
   function calc() {
@@ -52,7 +49,6 @@
   form.addEventListener("submit", function (e) { e.preventDefault(); });
   calc();
 
-  /* ---------- рецепты ---------- */
   var RECIPES = [
     { t: "Тост с авокадо и яйцом", c: "Завтрак", kcal: 360, min: 10, img: "1482049016688-2d3e1b311543", e: "🥑",
       ing: ["Цельнозерновой хлеб — 2 ломтика", "Авокадо — ½ шт.", "Яйцо — 1–2 шт.", "Лимонный сок, соль, перец"],
@@ -107,7 +103,6 @@
   }
   renderFilters(); renderGrid();
 
-  /* ---------- окно рецепта ---------- */
   var modal = $("#modal");
   function openModal(r) {
     var img = $("#mImg");
@@ -124,7 +119,6 @@
   $("#mClose").addEventListener("click", function () { modal.close(); });
   modal.addEventListener("click", function (e) { if (e.target === modal) modal.close(); });
 
-  /* ---------- тарелка ---------- */
   var PLATE = [
     { n: "Овощи и фрукты", p: 50, t: "Половина тарелки. Чем разнообразнее цвета, тем больше витаминов и клетчатки. Картофель сюда не входит." },
     { n: "Цельные злаки", p: 25, t: "Четверть тарелки. Гречка, бурый рис, киноа, цельнозерновой хлеб дают долгую энергию и чувство сытости." },
@@ -150,7 +144,6 @@
   });
   pick(0);
 
-  /* ---------- мифы: открыт только один ---------- */
   var items = $$("#acc details");
   items.forEach(function (d) {
     d.addEventListener("toggle", function () {
